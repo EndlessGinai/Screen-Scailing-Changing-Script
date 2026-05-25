@@ -1,0 +1,17 @@
+local ScreenScale = 100 --change this to your screen scale %
+local DrawingType = {"Line","Text","Image","Circle","Square","Quad","Triangle"}
+for i,v in pairs(DrawingType) do
+    local Draw = Drawing.new(v)
+    local rawMeta = getrawmetatable(Draw)
+    local rawNewIndex
+    rawNewIndex = hookfunc(rawMeta.__newindex,function(self,index,value)
+        local types = {"vector2","number"}
+        local pass = {"rounding","transparency","zindex"}
+        if not table.find(pass,index:lower()) then
+            if table.find(types,typeof(value):lower()) then
+                value *= ScreenScale/100
+            end
+        end
+        return rawNewIndex(self,index,value)
+    end)
+end
